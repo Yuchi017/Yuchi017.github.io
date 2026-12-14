@@ -84,7 +84,6 @@ learning, AI agents, retrieval-augmented generation and context compression, and
   <li class="pub">
     <div class="t">RePool: Store Once, Allocate per Query for Soft Context Compression</div>
     <div class="m"><span class="tag">First author</span> Manuscript in preparation</div>
-    <div class="l"><a href="https://github.com/Yuchi017/repool-soft-context-compression">code</a></div>
   </li>
   <li class="pub">
     <div class="t">Overwhelmed by Choice: Studying LLM Decision Making at Scale</div>
@@ -119,7 +118,7 @@ learning, AI agents, retrieval-augmented generation and context compression, and
     <li><b>Faster speculative decoding for hybrid models.</b> Sped up serving of Qwen3.5 (Gated DeltaNet + attention hybrid) models with MTP speculative decoding on vLLM, reaching <b>2.08× output throughput</b> on a production agentic-RAG workload (1× L40S, 30 concurrent clients) and +10% on Spec-Bench with the public Qwen3.5-4B. <a href="https://github.com/Yuchi017/qwen35-spec-decode">[code]</a></li>
     <li><b>GDN RecoverSSM.</b> Ported a verify-then-commit protocol to Qwen's GDN layers: draft tokens are verified from a read-only state and only the accepted prefix is committed, cutting per-step GDN cost from 7.5 ms to 4.5 ms. Diagnosed two issues that hid the gain (replay records inflating the prefix-cache block size, and a hidden GPU→CPU sync). Upstreamed to vLLM (<a href="https://github.com/vllm-project/vllm/pull/61309">#61309</a>, <a href="https://github.com/vllm-project/vllm/pull/62625">#62625</a>).</li>
     <li><b>vLLM-aligned MTP training.</b> Aligned the MTP head's training forward pass with vLLM's MTP proposer, raising acceptance length to 4.6 of 5 draft tokens; merged into vLLM's <a href="https://github.com/vllm-project/speculators/pull/1226">speculators</a> library. Also reduced the drafter vocabulary to the top-64k target tokens with no change to outputs.</li>
-    <li><b>RePool.</b> Developing a query-aware adaptive pooling architecture for soft context compression that allocates compression capacity to task-relevant information while preserving offline encoding efficiency. <a href="https://github.com/Yuchi017/repool-soft-context-compression">[code]</a></li>
+    <li><b>RePool.</b> Developing a query-aware adaptive pooling architecture for soft context compression that allocates compression capacity to task-relevant information while preserving offline encoding efficiency.</li>
     <li><b>Soft context compression for RAG.</b> Studied how soft (learned-vector) context compressors handle information the model has never seen, built four new-knowledge test sets (Swap, Update, Fresh, Web QA), and proposed label-free test-time refinement of compressed passage representations, recovering 17–57% of the accuracy gap under new-information settings without updating the generator. <a href="https://arxiv.org/abs/2612.00825">[paper]</a> <a href="https://github.com/Yuchi017/soft-compression-new-knowledge">[code]</a></li>
   </ul>
 </div>
