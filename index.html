@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yu-Chi Lin</title>
-<meta name="description" content="Yu-Chi Lin — M.S. student at UCLA working on LLM decision making, multimodal in-context learning, and efficient LLM inference.">
+<meta name="description" content="Yu-Chi Lin — M.S. student at UCLA working on LLM reasoning and decision making, RAG and context compression, multimodal in-context learning, and efficient LLM inference.">
 <meta name="author" content="Yu-Chi Lin">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -73,13 +73,18 @@ I am currently an LLM Research Intern at Taiwan AI Labs, working on soft context
 Technology and a B.S. in Photonics from National Yang Ming Chiao Tung University (NYCU).</p>
 <p>My research asks how large language and vision-language models make decisions and use context, and how to make
 them faster and cheaper to run. Topics I work on include LLM reasoning and decision making, multimodal in-context
-learning, retrieval-augmented generation and context compression, and efficient inference.</p>
+learning, AI agents, retrieval-augmented generation and context compression, and efficient inference.</p>
 <h2>Publications &amp; Manuscripts</h2>
 <ul class="plain">
   <li class="pub">
     <div class="t">How Does Soft Context Compression Adapt to New Knowledge? Test-Time Refinement on Top of Supervised Training</div>
-    <div class="m"><span class="tag">First author</span> arXiv preprint, 2026</div>
+    <div class="m"><span class="tag">First author</span> arXiv preprint, 2026 · Under review at the AAAI 2027 FrontierIR Workshop</div>
     <div class="l"><a href="https://arxiv.org/abs/2612.00825">paper</a><a href="https://github.com/Yuchi017/soft-compression-new-knowledge">code</a></div>
+  </li>
+  <li class="pub">
+    <div class="t">RePool: Store Once, Allocate per Query for Soft Context Compression</div>
+    <div class="m"><span class="tag">First author</span> Manuscript in preparation</div>
+    <div class="l"><a href="https://github.com/Yuchi017/repool-soft-context-compression">code</a></div>
   </li>
   <li class="pub">
     <div class="t">Overwhelmed by Choice: Studying LLM Decision Making at Scale</div>
@@ -114,7 +119,8 @@ learning, retrieval-augmented generation and context compression, and efficient 
     <li><b>Faster speculative decoding for hybrid models.</b> Sped up serving of Qwen3.5 (Gated DeltaNet + attention hybrid) models with MTP speculative decoding on vLLM, reaching <b>2.08× output throughput</b> on a production agentic-RAG workload (1× L40S, 30 concurrent clients) and +10% on Spec-Bench with the public Qwen3.5-4B. <a href="https://github.com/Yuchi017/qwen35-spec-decode">[code]</a></li>
     <li><b>GDN RecoverSSM.</b> Ported a verify-then-commit protocol to Qwen's GDN layers: draft tokens are verified from a read-only state and only the accepted prefix is committed, cutting per-step GDN cost from 7.5 ms to 4.5 ms. Diagnosed two issues that hid the gain (replay records inflating the prefix-cache block size, and a hidden GPU→CPU sync). Upstreamed to vLLM (<a href="https://github.com/vllm-project/vllm/pull/61309">#61309</a>, <a href="https://github.com/vllm-project/vllm/pull/62625">#62625</a>).</li>
     <li><b>vLLM-aligned MTP training.</b> Aligned the MTP head's training forward pass with vLLM's MTP proposer, raising acceptance length to 4.6 of 5 draft tokens; merged into vLLM's <a href="https://github.com/vllm-project/speculators/pull/1226">speculators</a> library. Also reduced the drafter vocabulary to the top-64k target tokens with no change to outputs.</li>
-    <li><b>Soft context compression for RAG.</b> Studied how soft (learned-vector) context compressors handle information the model has never seen, built four new-knowledge test sets (Swap, Update, Fresh, Web QA), and proposed label-free test-time refinement on top of supervised training. <a href="https://arxiv.org/abs/2612.00825">[paper]</a> <a href="https://github.com/Yuchi017/soft-compression-new-knowledge">[code]</a></li>
+    <li><b>RePool.</b> Developing a query-aware adaptive pooling architecture for soft context compression that allocates compression capacity to task-relevant information while preserving offline encoding efficiency. <a href="https://github.com/Yuchi017/repool-soft-context-compression">[code]</a></li>
+    <li><b>Soft context compression for RAG.</b> Studied how soft (learned-vector) context compressors handle information the model has never seen, built four new-knowledge test sets (Swap, Update, Fresh, Web QA), and proposed label-free test-time refinement of compressed passage representations, recovering 17–57% of the accuracy gap under new-information settings without updating the generator. <a href="https://arxiv.org/abs/2612.00825">[paper]</a> <a href="https://github.com/Yuchi017/soft-compression-new-knowledge">[code]</a></li>
   </ul>
 </div>
 
@@ -122,17 +128,18 @@ learning, retrieval-augmented generation and context compression, and efficient 
   <div class="h"><b>UCLA NLP Group &amp; UCLA PLUS Lab</b><span class="d">Sep 2025 – Sep 2026</span></div>
   <div class="r">Graduate Researcher</div>
   <ul>
-    <li>Led a large-scale study of LLM decision making with up to 160 candidates, identifying gold-margin collapse and candidate-order effects.</li>
-    <li>Evaluated hierarchical partitioning and permutation-based inference, gaining ~20 percentage points of accuracy at 160 candidates.</li>
-    <li>Investigated the perception–reasoning asymmetry in VLM post-training, improving visual reasoning through loss reweighting and perception-aware rewards.</li>
+    <li>Led a four-person study of LLM decision making across up to 160 candidates, identifying gold-margin collapse and sensitivity to candidate order.</li>
+    <li>Tested hierarchical partitioning and permutation-based inference, achieving approximately 20 percentage-point accuracy gains at 160 candidates.</li>
+    <li>Studied the perception–reasoning asymmetry in vision-language model post-training, evaluating loss reweighting and perception-aware rewards.</li>
   </ul>
 </div>
 
 <div class="exp">
   <div class="h"><b>Independent Research Collaboration — Visual In-Context Learning</b><span class="d">Sep 2025 – Sep 2026</span></div>
   <ul>
-    <li>Developed NDP, an autoregressive demonstration selector trained with behavioral cloning and PPO, improving visual in-context learning on regression and VQA tasks.</li>
-    <li>Developed CoPA, which combines Perceiver-based compression with hypernetwork-generated low-rank adaptation for few-shot learning at near-constant query-time cost.</li>
+    <li>Co-developed LSD, focusing on Dueling DQN training, loss-function ablations, baseline comparisons, and optimization of RL-based visual demonstration selection.</li>
+    <li>Co-developed NDP, investigating behavioral cloning and PPO training, loss-function ablations, and baseline comparisons for autoregressive demonstration selection.</li>
+    <li>Co-developed CoPA, combining Perceiver-based compression with hypernetwork-generated low-rank adaptation for efficient visual in-context inference.</li>
   </ul>
 </div>
 
@@ -140,7 +147,8 @@ learning, retrieval-augmented generation and context compression, and efficient 
   <div class="h"><b>Paidge</b><span class="d">Jan 2025 – Sep 2025</span></div>
   <div class="r">AI Research Intern</div>
   <ul>
-    <li>Designed and optimized a GraphRAG system for knowledge-aware retrieval over real-world product data.</li>
+    <li>Co-developed a customer-facing GraphRAG product with the startup founder, owning the retrieval and knowledge-graph pipeline and contributing product-oriented design trade-offs.</li>
+    <li>Accelerated graph extraction by 8.8× and graph merging by more than 3×; reduced theoretical retrieval complexity from O(N×M) to O(N+M) using hierarchical retrieval.</li>
   </ul>
 </div>
 
@@ -151,7 +159,7 @@ learning, retrieval-augmented generation and context compression, and efficient 
   <li><b>National Yang Ming Chiao Tung University</b> — B.S. in Photonics <span class="d">· Jun 2023</span></li>
 </ul>
 
-<footer>Last updated November 2026</footer>
+<footer>Last updated December 2026</footer>
 </main>
 </body>
 </html>
